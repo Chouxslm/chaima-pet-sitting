@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaïma — Pet Sitting à Marseille</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Violet & rose palette — raffiné */
+  --v900:#2D1B5E;--v800:#3D2680;--v700:#5236A6;--v600:#6B4CC4;--v500:#8B6CD8;
+  --r900:#8B1A5C;--r700:#C2336E;--r500:#E06898;--r300:#F0A8C8;--r100:#FDE8F3;
+  --gold:#E8C547;
+  --bg:#F7F0FA;--surface:#FFFFFF;--surface2:#FAF5FF;
+  --text:#1A1230;--muted:#7060A0;--border:#E2D5F5;
+  --green:#1A6B46;--green-bg:#E6F7EE;
+  --warn-bg:#FFF8E6;--warn:#B87A00;
+  --err-bg:#FEF0F4;--err:#C0284A;
+  --shadow:0 2px 20px rgba(83,54,166,.10);
+  --shadow-lg:0 8px 40px rgba(83,54,166,.16);
+  --radius:16px;--radius-sm:10px;--radius-xs:7px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5;}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+header{
+  background:linear-gradient(135deg,var(--v900) 0%,var(--v700) 55%,var(--r700) 100%);
+  padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 0%,rgba(224,104,152,.35) 0%,transparent 60%),
+             radial-gradient(ellipse at 20% 100%,rgba(107,76,196,.4) 0%,transparent 60%);
+}
+header::after{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.04);
+}
+.header-content{position:relative;z-index:1;}
+.header-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px;}
+.header-paw{font-size:22px;opacity:.9;}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(22px,6vw,38px);color:#fff;font-weight:900;letter-spacing:-.3px;}
+header .subtitle{font-size:13px;color:rgba(255,255,255,.72);margin-top:3px;font-weight:300;letter-spacing:.3px;}
+.header-promo-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,197,71,.18);border:1.5px solid rgba(232,197,71,.5);
+  color:var(--gold);font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:999px;margin-top:10px;letter-spacing:.2px;
+}
+.login-btn{
+  position:absolute;top:16px;right:14px;z-index:2;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);
+  color:rgba(255,255,255,.9);border-radius:999px;padding:7px 14px;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .2s;backdrop-filter:blur(8px);
+}
+.login-btn:hover{background:rgba(255,255,255,.24);}
+
+/* ─── NAV ─────────────────────────────────────────────── */
+nav{
+  display:flex;background:var(--surface);
+  border-bottom:1.5px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(83,54,166,.07);
+}
+nav button{
+  flex:1;padding:14px 4px;
+  font-family:'DM Sans',sans-serif;font-size:clamp(11px,2.8vw,13px);font-weight:500;
+  color:var(--muted);background:none;border:none;cursor:pointer;
+  border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .18s;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+nav button span.nav-icon{font-size:16px;}
+nav button.active{color:var(--v700);border-bottom-color:var(--v700);font-weight:600;}
+nav button:hover:not(.active){color:var(--v600);}
+
+/* ─── MAIN ─────────────────────────────────────────────── */
+main{max-width:660px;margin:0 auto;padding:24px 16px 60px;}
+.tab-panel{display:none;animation:fadeUp .3s ease;}
+.tab-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ─── SECTION TITLES ───────────────────────────────────── */
+.sec-title{
+  font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+  color:var(--v800);margin-bottom:14px;display:flex;align-items:center;gap:9px;
+}
+.sec-number{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  color:#fff;font-size:11px;font-weight:700;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* ─── BANNERS ─────────────────────────────────────────── */
+.banner{border-radius:var(--radius-sm);padding:12px 15px;margin-bottom:14px;font-size:13px;line-height:1.55;font-weight:500;}
+.banner-info{background:#EEF4FF;border:1.5px solid #9BB5F0;color:#2040A0;}
+.banner-promo{background:linear-gradient(135deg,#F0E8FF,#FFE8F4);border:1.5px solid var(--r300);color:var(--r900);}
+.banner-warn{background:var(--warn-bg);border:1.5px solid #F0C855;color:var(--warn);}
+.banner strong{font-weight:700;}
+
+/* ─── CARDS ────────────────────────────────────────────── */
+.card{background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);}
+
+/* ─── DATE PICKER ─────────────────────────────────────── */
+.date-picker-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.date-input-box{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;cursor:pointer;transition:all .15s;background:var(--surface2);
+}
+.date-input-box:hover{border-color:var(--v500);}
+.date-input-box.active{border-color:var(--v700);background:#fff;box-shadow:0 0 0 3px rgba(107,76,196,.12);}
+.dib-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;}
+.dib-val{font-family:'Playfair Display',serif;font-size:15px;color:var(--v800);margin-top:3px;font-weight:700;}
+.dib-val.placeholder{color:var(--muted);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:400;}
+
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-nav-btn{
+  background:var(--surface2);border:1.5px solid var(--border);border-radius:50%;
+  width:34px;height:34px;font-size:16px;cursor:pointer;color:var(--v700);
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.cal-nav-btn:hover{background:var(--r100);border-color:var(--r300);}
+.cal-month{font-family:'Playfair Display',serif;font-size:16px;color:var(--v800);font-weight:700;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:8px;}
+.cal-label{text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding-bottom:5px;letter-spacing:.4px;text-transform:uppercase;}
+.cal-day{
+  aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(11px,3vw,13px);font-weight:500;cursor:pointer;
+  border:1.5px solid transparent;background:transparent;color:var(--text);transition:all .12s;
+}
+.cal-day.avail:hover{background:var(--r100);transform:scale(1.1);}
+.cal-day.blocked-admin{background:#FFE8E8!important;color:#C0284A!important;cursor:not-allowed;border-color:#F0B0B0!important;}
+.cal-day.blocked-admin::after{content:'✕';font-size:8px;position:absolute;}
+.cal-day{position:relative;}
+.cal-day.start-day{background:var(--v800)!important;color:#fff!important;z-index:2;}
+.cal-day.end-day{background:var(--r700)!important;color:white!important;z-index:2;}
+.cal-day.in-range{background:#EDE5FF!important;color:var(--v700)!important;border-radius:0!important;}
+.cal-day.in-range.start-day{border-radius:50% 0 0 50%!important;}
+.cal-day.in-range.end-day{border-radius:0 50% 50% 0!important;}
+.cal-day.today{border-color:var(--r500);}
+.cal-day.disabled{opacity:.28;cursor:not-allowed;}
+.cal-day.empty{background:transparent;cursor:default;}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.leg-dot{width:11px;height:11px;border-radius:50%;}
+.leg-line{width:18px;height:8px;border-radius:2px;}
+
+/* ─── VISIT OPTIONS ───────────────────────────────────── */
+.visit-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.visit-opt{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:16px 10px;cursor:pointer;background:var(--surface2);
+  transition:all .15s;text-align:center;
+}
+.visit-opt:hover{border-color:var(--r400,#E088B8);background:var(--r100);}
+.visit-opt.selected{border-color:var(--v700);background:#EDE5FF;box-shadow:0 0 0 3px rgba(107,76,196,.1);}
+.vo-emoji{font-size:22px;margin-bottom:5px;}
+.vo-title{font-family:'Playfair Display',serif;font-size:14px;color:var(--v800);font-weight:700;}
+.vo-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ─── VISIT DETAILS ───────────────────────────────────── */
+.visit-row{background:var(--surface2);border-radius:var(--radius-sm);padding:15px;margin-bottom:10px;border:1.5px solid var(--border);}
+.visit-row:last-child{margin-bottom:0;}
+.visit-row-title{font-family:'Playfair Display',serif;font-size:14px;color:var(--v800);margin-bottom:11px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.dur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;}
+.dur-btn{
+  padding:11px 4px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);background:var(--surface);
+  cursor:pointer;text-align:center;transition:all .15s;position:relative;
+}
+.dur-btn:hover:not(.blocked){border-color:var(--r500);background:var(--r100);}
+.dur-btn.selected{border-color:var(--v700);background:#EDE5FF;}
+.dur-btn.blocked{opacity:.3;cursor:not-allowed;border-color:#ddd;}
+.db-label{font-family:'Playfair Display',serif;font-size:13px;color:var(--v800);font-weight:700;}
+.db-price-new{font-size:14px;font-weight:700;color:var(--green);margin-top:2px;}
+.db-price-old{font-size:11px;color:var(--muted);text-decoration:line-through;margin-top:1px;}
+.db-promo-badge{
+  font-size:9px;font-weight:700;color:var(--r900);
+  background:var(--r100);border-radius:4px;padding:2px 5px;margin-top:2px;display:inline-block;
+}
+.db-blocked-lbl{font-size:9px;color:var(--err);font-weight:700;margin-top:2px;}
+.time-row{display:flex;align-items:center;gap:10px;}
+.time-label{font-size:12px;font-weight:600;color:var(--muted);min-width:72px;}
+.time-input{
+  border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:15px;
+  color:var(--text);background:white;outline:none;max-width:145px;transition:border .15s;
+}
+.time-input:focus{border-color:var(--v700);box-shadow:0 0 0 3px rgba(107,76,196,.1);}
+.time-input.conflict{border-color:var(--err);background:var(--err-bg);}
+.time-warn{font-size:11px;color:var(--err);font-weight:600;margin-top:6px;display:none;background:var(--err-bg);border-radius:6px;padding:5px 9px;}
+.blocked-slots-info{font-size:11px;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:5px 9px;margin-top:6px;}
+
+/* ─── WEEK OFFER ──────────────────────────────────────── */
+.week-offer{
+  background:linear-gradient(135deg,var(--v900),var(--v700),var(--r700));
+  border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;
+  cursor:pointer;border:2px solid transparent;transition:all .18s;
+  position:relative;overflow:hidden;
+}
+.week-offer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(255,255,255,.1),transparent 60%);}
+.week-offer:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.week-offer.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,197,71,.3);}
+.week-offer-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);font-weight:900;position:relative;}
+.week-offer-desc{font-size:12px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.5;position:relative;font-weight:300;}
+.week-offer-check{position:absolute;top:14px;right:16px;font-size:18px;}
+
+/* ─── PRICE SUMMARY ──────────────────────────────────── */
+.price-summary{
+  background:linear-gradient(135deg,var(--v900) 0%,var(--v700) 60%,var(--r700) 100%);
+  border-radius:var(--radius);padding:20px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+}
+.price-summary::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% -20%,rgba(224,104,152,.3),transparent 60%);}
+.ps-title{font-family:'Playfair Display',serif;font-size:16px;color:rgba(255,255,255,.9);margin-bottom:14px;position:relative;font-weight:700;}
+.ps-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:rgba(255,255,255,.75);position:relative;font-weight:400;}
+.ps-row.total{border-top:1px solid rgba(255,255,255,.2);padding-top:11px;margin-top:9px;font-size:15px;color:#fff;font-weight:600;}
+.ps-val{font-family:'Playfair Display',serif;font-size:15px;color:rgba(255,255,255,.9);}
+.ps-row.total .ps-val{font-size:26px;color:var(--gold);}
+.ps-saving{
+  background:rgba(255,255,255,.12);border-radius:8px;
+  padding:8px 12px;margin-top:10px;font-size:12px;
+  color:#B8FFB0;font-weight:600;text-align:center;position:relative;
+}
+.ps-placeholder{text-align:center;padding:16px;color:rgba(255,255,255,.5);font-size:13px;}
+
+/* ─── FORM ────────────────────────────────────────────── */
+.form-row{margin-bottom:14px;}
+.form-label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px;}
+.form-label .required{color:var(--r700);}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:11px 14px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--text);background:var(--surface2);outline:none;transition:all .15s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--v600);background:#fff;box-shadow:0 0 0 3px rgba(107,76,196,.1);
+}
+.form-textarea{resize:vertical;min-height:70px;}
+.animal-row{display:flex;gap:8px;flex-wrap:wrap;}
+.animal-chip{
+  padding:8px 18px;border-radius:999px;
+  border:1.5px solid var(--border);background:var(--surface2);
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+}
+.animal-chip.sel{background:var(--v700);border-color:var(--v700);color:#fff;}
+.confirm-btn{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;letter-spacing:.3px;transition:all .18s;
+  box-shadow:0 4px 20px rgba(107,76,196,.35);
+}
+.confirm-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(107,76,196,.4);}
+.confirm-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;}
+.paiement-note{
+  background:var(--green-bg);border:1.5px solid #7ACA9A;
+  border-radius:var(--radius-xs);padding:11px 14px;
+  font-size:13px;color:var(--green);margin-bottom:10px;font-weight:600;
+}
+.single-dog-note{
+  background:#FFF5E8;border:1.5px solid #FFBB66;
+  border-radius:var(--radius-xs);padding:11px 14px;
+  font-size:13px;color:#8B5200;margin-bottom:10px;font-weight:500;
+}
+
+/* ─── TARIFS PAGE ─────────────────────────────────────── */
+.tarifs-section-title{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:900;
+  color:var(--v800);margin-bottom:6px;
+}
+.tarifs-section-sub{font-size:13px;color:var(--muted);margin-bottom:18px;font-weight:400;}
+.tarifs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;}
+.tarif-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--border);padding:18px 14px;text-align:center;
+  box-shadow:var(--shadow);transition:transform .18s;position:relative;overflow:hidden;
+}
+.tarif-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.tarif-card.highlight{
+  background:linear-gradient(135deg,var(--v900),var(--v700),var(--r700));
+  border-color:transparent;grid-column:1/-1;
+}
+.t-emoji{font-size:28px;margin-bottom:8px;}
+.t-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.tarif-card.highlight .t-label{color:rgba(255,255,255,.65);}
+.t-price-new{font-family:'Playfair Display',serif;font-size:32px;color:var(--v800);font-weight:900;line-height:1;}
+.tarif-card.highlight .t-price-new{color:var(--gold);font-size:36px;}
+.t-price-old{font-size:14px;color:var(--muted);text-decoration:line-through;margin-top:2px;}
+.t-promo-badge{
+  display:inline-block;background:var(--r100);color:var(--r900);
+  font-size:11px;font-weight:700;border-radius:6px;padding:3px 9px;margin-top:6px;
+}
+.tarif-card.highlight .t-promo-badge{background:rgba(255,255,255,.15);color:var(--gold);}
+.t-note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4;}
+.tarif-card.highlight .t-note{color:rgba(255,255,255,.7);}
+.t-divider{width:32px;height:2px;background:var(--r300);margin:8px auto;}
+.tarif-card.highlight .t-divider{background:rgba(255,255,255,.25);}
+.tarif-extra{
+  background:var(--surface);border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);padding:14px;
+  font-size:13px;color:var(--text);margin-bottom:14px;line-height:1.6;
+  box-shadow:var(--shadow);
+}
+.promo-ribbon{
+  position:absolute;top:12px;right:-18px;
+  background:var(--r700);color:#fff;font-size:10px;font-weight:700;
+  padding:4px 24px;transform:rotate(35deg);letter-spacing:.3px;
+}
+
+/* ─── RESERVATIONS ────────────────────────────────────── */
+.resa-card{
+  background:var(--surface);border-radius:var(--radius);
+  padding:15px 16px;margin-bottom:12px;border:1.5px solid var(--border);
+  display:flex;align-items:flex-start;gap:12px;
+  animation:fadeUp .3s ease;box-shadow:var(--shadow);
+}
+.resa-icon{font-size:28px;flex-shrink:0;margin-top:1px;}
+.resa-name{font-weight:700;font-size:15px;color:var(--v800);}
+.resa-detail{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.resa-badge{font-size:11px;font-weight:600;padding:4px 11px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+.badge-pending{background:var(--warn-bg);color:var(--warn);}
+.badge-accepted{background:var(--green-bg);color:var(--green);}
+.badge-refused{background:var(--err-bg);color:var(--err);}
+.cancel-btn{
+  background:none;border:1.5px solid var(--r300);border-radius:6px;
+  color:var(--r700);font-size:11px;font-weight:600;
+  padding:4px 10px;cursor:pointer;margin-top:6px;transition:all .15s;
+}
+.cancel-btn:hover{background:var(--r100);}
+.creno-block{
+  background:var(--surface2);border-radius:8px;
+  padding:8px 11px;margin-top:6px;font-size:12px;color:var(--v800);
+  border:1.5px solid var(--border);
+}
+.creno-code{
+  font-family:'DM Sans',sans-serif;background:var(--v800);color:#fff;
+  border-radius:5px;padding:2px 8px;font-size:11px;letter-spacing:1.5px;font-weight:700;
+}
+
+/* ─── ADMIN ───────────────────────────────────────────── */
+.admin-resa-card{
+  background:var(--surface);border-radius:var(--radius);
+  padding:15px 16px;margin-bottom:12px;border:1.5px solid var(--border);
+  animation:fadeUp .3s ease;box-shadow:var(--shadow);
+}
+.admin-resa-header{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.admin-resa-name{font-weight:700;font-size:15px;color:var(--v800);flex:1;}
+.admin-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;}
+.btn-accept{background:var(--green-bg);border:1.5px solid var(--green);border-radius:8px;color:var(--green);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;transition:all .15s;}
+.btn-accept:hover{background:#C8EDD8;}
+.btn-refuse{background:var(--err-bg);border:1.5px solid var(--err);border-radius:8px;color:var(--err);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;}
+.btn-call{background:#EEF4FF;border:1.5px solid #9BB5F0;border-radius:8px;color:#2040A0;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.btn-mail{background:var(--r100);border:1.5px solid var(--r300);border-radius:8px;color:var(--r900);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.admin-filter-bar{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-btn{padding:7px 15px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+.filter-btn.active{background:var(--v700);color:#fff;border-color:var(--v700);}
+
+/* ─── ADMIN BLOCK SLOTS ───────────────────────────────── */
+.admin-panel-tabs{display:flex;gap:8px;margin-bottom:16px;}
+.admin-tab-btn{
+  padding:8px 16px;border-radius:999px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;
+}
+.admin-tab-btn.active{background:var(--v700);color:#fff;border-color:var(--v700);}
+.block-panel{background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);}
+.block-panel h3{font-family:'Playfair Display',serif;font-size:15px;color:var(--v800);margin-bottom:12px;font-weight:700;}
+.block-date-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.block-date-row input[type=date]{padding:9px 12px;border-radius:var(--radius-xs);border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:var(--surface2);outline:none;transition:border .15s;}
+.block-date-row input[type=date]:focus{border-color:var(--v600);}
+.block-btn{
+  padding:9px 16px;border-radius:var(--radius-xs);
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;
+  font-family:'DM Sans',sans-serif;
+}
+.block-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(107,76,196,.3);}
+.block-btn.secondary{background:var(--surface2);color:var(--muted);border:1.5px solid var(--border);box-shadow:none;}
+.blocked-list{margin-top:12px;}
+.blocked-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--err-bg);border:1.5px solid #F0B0B0;
+  border-radius:var(--radius-xs);padding:9px 12px;margin-bottom:7px;font-size:13px;color:var(--err);font-weight:500;
+}
+.blocked-item button{background:none;border:none;cursor:pointer;color:var(--err);font-size:16px;padding:0 3px;opacity:.7;}
+.blocked-item button:hover{opacity:1;}
+
+/* ─── DISCUSSION / CHAT ────────────────────────────────── */
+.chat-container{background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;}
+.chat-header{
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  padding:14px 16px;display:flex;align-items:center;gap:10px;
+}
+.chat-header-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.chat-header-info h3{font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700;}
+.chat-header-info p{font-size:11px;color:rgba(255,255,255,.7);}
+.chat-status-dot{width:8px;height:8px;border-radius:50%;background:#5CFF8A;flex-shrink:0;box-shadow:0 0 0 2px rgba(92,255,138,.3);}
+.chat-messages{height:280px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.msg{max-width:78%;display:flex;flex-direction:column;}
+.msg.from-admin{align-self:flex-start;}
+.msg.from-client{align-self:flex-end;}
+.msg-bubble{
+  padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5;
+}
+.msg.from-admin .msg-bubble{background:var(--surface);border:1.5px solid var(--border);color:var(--text);border-bottom-left-radius:4px;}
+.msg.from-client .msg-bubble{background:linear-gradient(135deg,var(--v700),var(--r700));color:#fff;border-bottom-right-radius:4px;}
+.msg-meta{font-size:10px;color:var(--muted);margin-top:3px;padding:0 4px;}
+.msg.from-client .msg-meta{text-align:right;}
+.chat-input-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1.5px solid var(--border);background:var(--surface);}
+.chat-input{
+  flex:1;padding:10px 13px;border-radius:999px;
+  border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;
+  font-size:13px;color:var(--text);background:var(--surface2);outline:none;transition:border .15s;
+}
+.chat-input:focus{border-color:var(--v600);}
+.chat-send-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  border:none;cursor:pointer;color:#fff;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0;
+}
+.chat-send-btn:hover{transform:scale(1.08);}
+.chat-login-prompt{
+  padding:28px;text-align:center;
+  background:var(--bg);
+}
+.chat-login-prompt p{font-size:14px;color:var(--muted);line-height:1.6;}
+.chat-empty{text-align:center;padding:30px 14px;color:var(--muted);font-size:13px;}
+
+/* ─── LOGIN / AUTH ────────────────────────────────────── */
+.login-card{background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);padding:24px 18px;margin-bottom:16px;text-align:center;box-shadow:var(--shadow);}
+.login-card h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--v800);margin-bottom:6px;}
+.login-card p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5;}
+.user-info-bar{
+  background:var(--surface2);border-radius:var(--radius-sm);
+  padding:10px 14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;font-weight:600;color:var(--v800);
+  border:1.5px solid var(--border);
+}
+.admin-bar{background:linear-gradient(135deg,var(--v900),var(--v700));color:#fff !important;border-color:transparent!important;}
+.admin-bar span{color:rgba(255,255,255,.9);}
+.user-info-bar button{
+  background:none;border:1.5px solid currentColor;border-radius:6px;
+  padding:4px 11px;font-size:11px;font-weight:600;cursor:pointer;opacity:.8;
+}
+.user-info-bar.admin-bar button{color:rgba(255,255,255,.8);}
+.user-info-bar button:hover{opacity:1;}
+
+/* ─── MODALS ──────────────────────────────────────────── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(29,18,60,.6);z-index:300;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+.modal-bg.show{display:flex;}
+.modal-box{
+  background:var(--surface);border-radius:22px;padding:30px 24px;
+  text-align:center;max-width:380px;width:100%;
+  border:1.5px solid var(--border);animation:pop .3s ease;
+  box-shadow:var(--shadow-lg);
+}
+.modal-emoji{font-size:52px;margin-bottom:4px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--v800);margin:8px 0 7px;font-weight:900;}
+.modal-text{font-size:13px;color:var(--muted);line-height:1.65;}
+.modal-ok{
+  margin-top:16px;padding:12px 32px;
+  background:linear-gradient(135deg,var(--v700),var(--r700));
+  color:#fff;border:none;border-radius:999px;
+  font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all .15s;box-shadow:0 4px 16px rgba(107,76,196,.3);
+}
+.modal-ok:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(107,76,196,.4);}
+.modal-input{
+  width:100%;padding:11px 14px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;
+  font-size:14px;margin-bottom:10px;outline:none;transition:border .15s;
+}
+.modal-input:focus{border-color:var(--v600);box-shadow:0 0 0 3px rgba(107,76,196,.1);}
+.modal-err{color:var(--err);font-size:13px;font-weight:600;margin-bottom:8px;display:none;}
+.modal-actions{display:flex;gap:9px;justify-content:center;margin-top:14px;}
+.modal-sec-btn{
+  padding:10px 24px;background:var(--surface2);color:var(--muted);
+  border:1.5px solid var(--border);border-radius:999px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
+}
+.modal-code-box{
+  background:var(--v900);border-radius:var(--radius-sm);
+  padding:12px;margin-top:13px;
+}
+.modal-code-box .code-lbl{font-size:11px;color:rgba(255,255,255,.55);margin-bottom:4px;font-weight:500;}
+.modal-code-val{font-family:'DM Sans',sans-serif;font-size:20px;color:#fff;font-weight:700;letter-spacing:3px;}
+.modal-code-sub{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact-hero{
+  background:linear-gradient(135deg,var(--v900),var(--v700),var(--r700));
+  border-radius:var(--radius);padding:28px 20px;text-align:center;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.contact-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 0%,rgba(224,104,152,.35),transparent 60%);}
+.contact-avatar{font-size:52px;margin-bottom:6px;position:relative;}
+.contact-hero h2{font-family:'Playfair Display',serif;font-size:24px;color:#fff;font-weight:900;position:relative;}
+.contact-hero p{font-size:13px;color:rgba(255,255,255,.7);margin-top:5px;line-height:1.6;position:relative;font-weight:300;}
+.contact-row{
+  background:var(--surface);border-radius:var(--radius-sm);
+  padding:14px 16px;border:1.5px solid var(--border);
+  margin-bottom:10px;display:flex;align-items:center;gap:13px;
+  box-shadow:var(--shadow);transition:transform .15s;
+}
+.contact-row:hover{transform:translateX(3px);}
+.contact-row .icon{font-size:22px;flex-shrink:0;}
+.contact-row .clabel{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;}
+.contact-row .cval{font-size:14px;font-weight:600;color:var(--v800);margin-top:2px;}
+.contact-row a{color:var(--r700);text-decoration:none;font-weight:600;}
+
+/* ─── MISC ────────────────────────────────────────────── */
+.empty{text-align:center;padding:40px 14px;}
+.empty .big{font-size:52px;margin-bottom:10px;}
+.empty p{font-size:14px;color:var(--muted);line-height:1.6;}
+footer{text-align:center;padding:16px;font-size:11px;color:var(--muted);letter-spacing:.3px;}
+footer strong{color:var(--v700);}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:400px){
+  .tarifs-grid{grid-template-columns:1fr;}
+  .tarif-card.highlight{grid-column:auto;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="login-btn" onclick="openLoginModal()">🔐 Connexion</button>
+  <div class="header-content">
+    <div class="header-brand">
+      <span class="header-paw">🐾</span>
+      <h1>Chaïma Pet Sitting</h1>
+    </div>
+    <p class="subtitle">Garde &amp; promenade · Marseille 7ème · 7j/7</p>
+    <div class="header-promo-pill" id="header-promo-tag">chargement…</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('book')"><span class="nav-icon">📅</span>Réserver</button>
+  <button onclick="showTab('tarifs')"><span class="nav-icon">💰</span>Tarifs</button>
+  <button onclick="showTab('reservations')"><span class="nav-icon">📋</span>Mes réservations</button>
+  <button onclick="showTab('discussion')"><span class="nav-icon">💬</span>Discussion</button>
+  <button onclick="showTab('contact')"><span class="nav-icon">📞</span>Contact</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════
+     RÉSERVER
+═════════════════════════════════════════════════════════ -->
+<div id="tab-book" class="tab-panel active">
+  <div class="banner banner-info">🤝 <strong>Rencontre préalable obligatoire</strong> — Avant toute garde, une première rencontre sera organisée entre moi, vous et votre animal.</div>
+  <div class="single-dog-note">🐕 <strong>Garde individuelle uniquement</strong> — Je ne garde qu'un seul chien à la fois pour assurer le meilleur suivi possible.</div>
+  <div id="book-promo-banner" class="banner banner-promo" style="display:none"></div>
+
+  <div class="sec-title"><span class="sec-number">1</span> Choisissez vos dates</div>
+  <div class="card">
+    <div class="date-picker-top">
+      <div class="date-input-box" id="dib-start" onclick="activatePicker('start')">
+        <div class="dib-label">Arrivée</div>
+        <div class="dib-val placeholder" id="dib-start-val">Choisir</div>
+      </div>
+      <div class="date-input-box" id="dib-end" onclick="activatePicker('end')">
+        <div class="dib-label">Départ</div>
+        <div class="dib-val placeholder" id="dib-end-val">Choisir</div>
+      </div>
+    </div>
+    <div class="cal-nav-row">
+      <button class="cal-nav-btn" onclick="prevMonth()">‹</button>
+      <span class="cal-month" id="cal-month-label"></span>
+      <button class="cal-nav-btn" onclick="nextMonth()">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="legend">
+      <div class="legend-item"><div class="leg-dot" style="background:var(--v800)"></div>Début</div>
+      <div class="legend-item"><div class="leg-dot" style="background:var(--r700)"></div>Fin</div>
+      <div class="legend-item"><div class="leg-line" style="background:#EDE5FF"></div>Période</div>
+      <div class="legend-item"><div class="leg-dot" style="background:#FFE8E8;border:1.5px solid #F0B0B0"></div>Indispo</div>
+    </div>
+  </div>
+
+  <div id="visit-options-section" style="display:none">
+    <div class="sec-title"><span class="sec-number">2</span> Visites par jour</div>
+    <div class="card">
+      <div class="visit-opts" id="visit-opts-grid">
+        <div class="visit-opt" id="vo-1" onclick="selectVisitFreq(1)">
+          <div class="vo-emoji">🐾</div>
+          <div class="vo-title">1 visite</div>
+          <div class="vo-desc">par jour</div>
+        </div>
+        <div class="visit-opt" id="vo-2" onclick="selectVisitFreq(2)">
+          <div class="vo-emoji">🐾🐾</div>
+          <div class="vo-title">2 visites</div>
+          <div class="vo-desc">par jour (max)</div>
+        </div>
+      </div>
+      <div id="week-limit-note" style="display:none;margin-top:10px;font-size:12px;color:var(--warn);font-weight:600;">⚠️ Forfait semaine : maximum 2 visites / jour, 2h max au total par jour.</div>
+    </div>
+
+    <div id="visits-detail-section" style="display:none">
+      <div class="sec-title"><span class="sec-number">3</span> Durée &amp; créneau</div>
+
+      <div id="week-offer-wrap" style="display:none">
+        <div class="week-offer" id="week-offer-btn" onclick="toggleWeekOffer()">
+          <div class="week-offer-check" id="week-check">☆</div>
+          <div class="week-offer-title">🌟 Forfait semaine — 70 € tout compris</div>
+          <div class="week-offer-desc" id="week-offer-desc">Valable jusqu'au 1er septembre 2026 · Max 2 visites/jour · 2h max/jour · Cliquez pour sélectionner</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;" id="visits-details-wrap"></div>
+
+      <div class="price-summary">
+        <div class="ps-title">Récapitulatif du prix</div>
+        <div id="price-details"><div class="ps-placeholder">Sélectionnez la durée de chaque visite 👆</div></div>
+      </div>
+
+      <div class="sec-title"><span class="sec-number">4</span> Vos informations</div>
+      <div class="card">
+        <div class="form-row">
+          <label class="form-label">Votre prénom <span class="required">*</span></label>
+          <input class="form-input" id="inp-name" type="text" placeholder="Ex : Sophie">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Votre téléphone <span class="required">*</span></label>
+          <input class="form-input" id="inp-phone" type="tel" placeholder="06 XX XX XX XX">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Votre email</label>
+          <input class="form-input" id="inp-email" type="email" placeholder="vous@email.com">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Type d'animal <span class="required">*</span></label>
+          <div class="animal-row" id="animal-row">
+            <button class="animal-chip sel" onclick="pickAnimal(this,'Chien')">🐕 Chien</button>
+            <button class="animal-chip" onclick="pickAnimal(this,'Chat')">🐱 Chat</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Race <span class="required">*</span></label>
+          <input class="form-input" id="inp-race" type="text" placeholder="Ex : Berger Allemand, Caniche…">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Nom de l'animal <span class="required">*</span></label>
+          <input class="form-input" id="inp-pet" type="text" placeholder="Ex : Rex">
+        </div>
+        <div class="form-row" id="row-nb-chats" style="display:none">
+          <label class="form-label">Nombre de chats</label>
+          <select class="form-select" id="inp-nb-chats" onchange="updateCatSupplement()">
+            <option value="1">1 chat</option>
+            <option value="2">2 chats (+5€)</option>
+            <option value="3">3 chats (+10€)</option>
+            <option value="4">4 chats (+15€)</option>
+          </select>
+          <div id="cat-supplement-note" style="display:none;margin-top:6px;font-size:12px;color:#8B5200;font-weight:600;">⚠️ Supplément de <span id="sup-amount"></span>€ pour chats supplémentaires.</div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Infos sur l'animal</label>
+          <textarea class="form-textarea" id="inp-msg" placeholder="Comportement, habitudes, allergies, besoins particuliers…"></textarea>
+        </div>
+        <div class="paiement-note">💵 Paiement en espèces après chaque balade / visite.</div>
+      </div>
+      <button class="confirm-btn" onclick="confirmBooking()">Envoyer la demande →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TARIFS
+═════════════════════════════════════════════════════════ -->
+<div id="tab-tarifs" class="tab-panel">
+  <div class="tarifs-section-title">Nos tarifs</div>
+  <div class="tarifs-section-sub">Transparence totale — pas de surprises</div>
+  <div id="tarifs-promo-banner" class="banner banner-promo" style="display:none"></div>
+  <div class="tarifs-grid" id="tarifs-grid"></div>
+  <div class="tarif-extra">
+    <strong>🐱 Supplément chats :</strong> +5€ par chat supplémentaire (ex : 2 chats = +5€).<br>
+    <span style="font-size:12px;color:var(--muted);">Les chats sont gardés ensemble, contrairement aux chiens (garde individuelle uniquement).</span>
+  </div>
+  <div class="banner banner-info">💡 <strong>Exemple d'économie :</strong> 2 visites de 1h × 7 jours = 140€ au tarif normal → forfait semaine = <strong>70€ soit −50% !</strong></div>
+  <div class="paiement-note" style="margin-top:12px;">💵 Paiement en espèces après chaque balade / visite.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     RÉSERVATIONS
+═════════════════════════════════════════════════════════ -->
+<div id="tab-reservations" class="tab-panel">
+  <div id="resa-client-view">
+    <div id="resa-login-section">
+      <div class="sec-title">Mes réservations</div>
+      <div class="login-card">
+        <h2>🔑 Accéder à mes réservations</h2>
+        <p>Entrez votre prénom et votre code de réservation pour consulter vos demandes.</p>
+        <input class="form-input" id="client-name-input" type="text" placeholder="Votre prénom" style="margin-bottom:10px;">
+        <input class="form-input" id="client-code-input" type="text" placeholder="Code de réservation (ex: CP-4829)" style="margin-bottom:10px;">
+        <div id="client-login-err" style="color:var(--err);font-size:13px;font-weight:600;display:none;margin-bottom:8px;"></div>
+        <button class="confirm-btn" style="font-size:15px;padding:13px;" onclick="clientLogin()">Voir mes réservations</button>
+      </div>
+    </div>
+    <div id="resa-client-logged" style="display:none">
+      <div class="user-info-bar"><span id="client-welcome"></span><button onclick="clientLogout()">Déconnexion</button></div>
+      <div id="resa-list"></div>
+    </div>
+  </div>
+  <div id="resa-admin-view" style="display:none">
+    <div class="user-info-bar admin-bar">
+      <span>👑 Admin — Chaïma</span>
+      <button onclick="adminLogout()">Déconnexion</button>
+    </div>
+    <div class="admin-panel-tabs">
+      <button class="admin-tab-btn active" onclick="switchAdminTab('resas',this)">📋 Réservations</button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('blocks',this)">🚫 Bloquer des dates</button>
+    </div>
+    <!-- Réservations -->
+    <div id="admin-resas-panel">
+      <div class="admin-filter-bar">
+        <button class="filter-btn active" onclick="setAdminFilter('all',this)">Toutes</button>
+        <button class="filter-btn" onclick="setAdminFilter('pending',this)">⏳ Attente</button>
+        <button class="filter-btn" onclick="setAdminFilter('accepted',this)">✅ Acceptées</button>
+        <button class="filter-btn" onclick="setAdminFilter('refused',this)">❌ Refusées</button>
+      </div>
+      <div id="admin-resa-list"></div>
+    </div>
+    <!-- Bloquer des dates -->
+    <div id="admin-blocks-panel" style="display:none">
+      <div class="block-panel">
+        <h3>🚫 Bloquer une journée complète</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Les jours bloqués apparaissent en rouge dans le calendrier et ne peuvent pas être réservés.</p>
+        <div class="block-date-row">
+          <input type="date" id="block-day-input">
+          <button class="block-btn" onclick="addBlockedDay()">Bloquer ce jour</button>
+        </div>
+        <div class="blocked-list" id="blocked-days-list"></div>
+      </div>
+      <div class="block-panel">
+        <h3>🗓️ Bloquer une période (vacances…)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Bloquez une plage de dates d'un coup.</p>
+        <div class="block-date-row" style="flex-direction:column;align-items:flex-start;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);min-width:50px;">Du</label>
+            <input type="date" id="block-range-start">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);min-width:50px;">Au</label>
+            <input type="date" id="block-range-end">
+          </div>
+          <input class="form-input" id="block-range-label" placeholder="Motif (ex : Vacances 🌴)" style="margin-bottom:8px;max-width:300px;">
+          <button class="block-btn" onclick="addBlockedRange()">Bloquer cette période</button>
+        </div>
+        <div class="blocked-list" id="blocked-ranges-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DISCUSSION
+═════════════════════════════════════════════════════════ -->
+<div id="tab-discussion" class="tab-panel">
+  <div class="sec-title">Discussion</div>
+  <div id="discussion-login-prompt" class="banner banner-info" style="display:none">
+    💬 Connectez-vous avec votre code de réservation pour discuter avec Chaïma.
+    <br><button onclick="showTab('reservations')" style="margin-top:8px;background:var(--v700);color:#fff;border:none;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">Se connecter →</button>
+  </div>
+  <div id="discussion-main" style="display:none">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-header-avatar">🧕🏾</div>
+        <div class="chat-header-info" style="flex:1">
+          <h3>Chaïma</h3>
+          <p>Pet Sitting · Marseille 7ème</p>
+        </div>
+        <div class="chat-status-dot"></div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" type="text" placeholder="Votre message…" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);text-align:center;">Les messages sont sauvegardés et visibles par Chaïma dans son espace admin.</p>
+  </div>
+  <div id="discussion-admin" style="display:none">
+    <div class="user-info-bar admin-bar">
+      <span>👑 Discussion Admin</span>
+    </div>
+    <div id="admin-chat-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT
+═════════════════════════════════════════════════════════ -->
+<div id="tab-contact" class="tab-panel">
+  <div class="contact-hero">
+    <div class="contact-avatar">🧕🏾</div>
+    <h2>Chaïma</h2>
+    <p>Passionnée d'animaux · Marseille 7ème · 7j/7<br><span style="font-size:12px;color:rgba(255,255,255,.55);">Garde individuelle — Un seul chien à la fois</span></p>
+  </div>
+  <div class="contact-row"><div class="icon">📞</div><div><div class="clabel">Téléphone</div><div class="cval"><a href="tel:0764094195">07.64.09.41.95</a></div></div></div>
+  <div class="contact-row"><div class="icon">✉️</div><div><div class="clabel">Email</div><div class="cval"><a href="mailto:chaimaslm27@gmail.com">chaimaslm27@gmail.com</a></div></div></div>
+  <div class="contact-row"><div class="icon">📍</div><div><div class="clabel">Zone de garde</div><div class="cval">Marseille 7ème arrondissement</div></div></div>
+  <div class="contact-row"><div class="icon">🕐</div><div><div class="clabel">Disponibilité</div><div class="cval">7 jours sur 7</div></div></div>
+  <div class="contact-row"><div class="icon">🐾</div><div><div class="clabel">Politique de garde</div><div class="cval">Un seul chien à la fois · Chats acceptés ensemble</div></div></div>
+</div>
+
+</main>
+
+<!-- MODAL CONFIRMATION -->
+<div class="modal-bg" id="modal">
+  <div class="modal-box">
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-title">Demande envoyée !</div>
+    <div class="modal-text" id="modal-text"></div>
+    <div class="modal-code-box">
+      <div class="code-lbl">🔑 Votre code de réservation</div>
+      <div class="modal-code-val" id="modal-code"></div>
+      <div class="modal-code-sub">Conservez ce code pour consulter votre réservation</div>
+    </div>
+    <button class="modal-ok" onclick="closeModal()">Parfait, merci !</button>
+  </div>
+</div>
+
+<!-- MODAL LOGIN ADMIN -->
+<div class="modal-bg" id="login-modal">
+  <div class="modal-box">
+    <div class="modal-emoji">🔐</div>
+    <div class="modal-title">Espace Chaïma</div>
+    <div class="modal-text" style="margin-bottom:14px;">Réservé à Chaïma — accès admin</div>
+    <input class="modal-input" id="admin-pw-input" type="password" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')tryAdminLogin()">
+    <div class="modal-err" id="admin-login-err">Mot de passe incorrect ❌</div>
+    <div class="modal-actions">
+      <button class="modal-sec-btn" onclick="closeLoginModal()">Annuler</button>
+      <button class="modal-ok" style="margin-top:0" onclick="tryAdminLogin()">Connexion</button>
+    </div>
+  </div>
+</div>
+
+<footer>🐾 <strong>Chaïma Pet Sitting</strong> · Marseille 7ème · 07.64.09.41.95 · chaimaslm27@gmail.com</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════════════════
+const ADMIN_PASSWORD = 'chaima2025';
+const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MONTHS_SHORT = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+const DAYS_FR = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+
+const PROMO_UNIT_END = new Date(2026, 6, 31, 23, 59, 59);  // 31 juillet 2026
+const PROMO_WEEK_END = new Date(2026, 8, 1,  23, 59, 59);  // 1er septembre 2026
+
+const TARIFS = [
+  { id:'30min', label:'30 min',   emoji:'⚡', basePrice:10, promoPrice:5,  dureeMin:30  },
+  { id:'1h',    label:'1 heure',  emoji:'🐾', basePrice:15, promoPrice:10, dureeMin:60  },
+  { id:'2h',    label:'2 heures', emoji:'🌟', basePrice:30, promoPrice:20, dureeMin:120 },
+];
+
+// ══════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════
+function nowDate(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+function isUnitPromoActive(){ return nowDate() <= PROMO_UNIT_END; }
+function isWeekPromoActive(){ return nowDate() <= PROMO_WEEK_END; }
+function getPrice(t){ return isUnitPromoActive() ? t.promoPrice : t.basePrice; }
+
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let startDate = null, endDate = null, pickerMode = 'start';
+let visitFreq = 0;
+let visitDurations = [null, null];
+let visitTimes = ['', ''];
+let weekOfferSelected = false;
+let selAnimal = 'Chien';
+let reservations = JSON.parse(localStorage.getItem('chaima_resas') || '[]');
+let adminFilter = 'all';
+let loggedInClient = null;
+let isAdminLogged = false;
+let blockedDays = JSON.parse(localStorage.getItem('chaima_blocked_days') || '[]');
+let blockedRanges = JSON.parse(localStorage.getItem('chaima_blocked_ranges') || '[]');
+let messages = JSON.parse(localStorage.getItem('chaima_messages') || '[]');
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+function initPromoUI(){
+  const promoActive = isUnitPromoActive();
+  const weekActive  = isWeekPromoActive();
+
+  const htag = document.getElementById('header-promo-tag');
+  if(promoActive){
+    htag.textContent = '🎉 Promo jusqu\'au 31 juil : 30min 5€ · 1h 10€ · 2h 20€' + (weekActive ? ' · Semaine 70€' : '');
+  } else if(weekActive){
+    htag.textContent = '🌟 Forfait semaine 70€ jusqu\'au 1er sept.';
+  } else {
+    htag.textContent = '30min 10€ · 1h 15€ · 2h 30€';
+  }
+
+  const bookBanner = document.getElementById('book-promo-banner');
+  if(promoActive){
+    bookBanner.innerHTML = `🎉 <strong>Promo jusqu'au 31 juil 2026let 2026 :</strong> 30min → 5€ · 1h → 10€ · 2h → 20€` +
+      (weekActive ? `<br>🌟 <strong>Forfait semaine 70€</strong> jusqu'au 1er sept. 2026 2025` : '');
+    bookBanner.style.display = 'block';
+  } else if(weekActive){
+    bookBanner.innerHTML = `🌟 <strong>Forfait semaine 70€</strong> valable jusqu'au 1er sept. 2026 2025`;
+    bookBanner.style.display = 'block';
+  }
+
+  const tarifsBanner = document.getElementById('tarifs-promo-banner');
+  if(promoActive){
+    tarifsBanner.innerHTML = `🎉 <strong>Promotion en cours jusqu'au 31 juil 2026let 2026</strong> — les anciens tarifs sont barrés.`;
+    tarifsBanner.style.display = 'block';
+  }
+
+  buildTarifsGrid();
+}
+
+function buildTarifsGrid(){
+  const grid = document.getElementById('tarifs-grid');
+  grid.innerHTML = '';
+  const promoActive = isUnitPromoActive();
+  const weekActive  = isWeekPromoActive();
+
+  TARIFS.forEach(t => {
+    const price = getPrice(t);
+    const card = document.createElement('div');
+    card.className = 'tarif-card';
+    const showPromo = promoActive;
+    card.innerHTML = `
+      ${showPromo ? '<div class="promo-ribbon">PROMO</div>' : ''}
+      <div class="t-emoji">${t.emoji}</div>
+      <div class="t-label">${t.label}</div>
+      <div class="t-price-new">${price}€</div>
+      ${showPromo ? `<div class="t-price-old">${t.basePrice}€</div><div class="t-promo-badge">−${t.basePrice - price}€ jusqu'au 31/07/2026</div>` : ''}
+      <div class="t-divider"></div>
+      <div class="t-note">${t.id==='30min'?'Visite courte':t.id==='1h'?'Balade classique':'Grande balade'}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if(weekActive){
+    const card = document.createElement('div');
+    card.className = 'tarif-card highlight';
+    card.innerHTML = `
+      <div class="t-emoji">🌟</div>
+      <div class="t-label">Forfait Semaine</div>
+      <div class="t-price-new">70€</div>
+      <div class="t-promo-badge">Valable jusqu'au 1er sept. 2026 2025</div>
+      <div class="t-divider"></div>
+      <div class="t-note">Max 2 visites/jour · 2h max/jour · 7 jours · Peu importe la durée choisie</div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// BLOCKED DAYS HELPERS
+// ══════════════════════════════════════════════════════════
+function isDateBlocked(dt){
+  const y=dt.getFullYear(), mo=dt.getMonth()+1, d=dt.getDate();
+  const key=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  if(blockedDays.includes(key)) return true;
+  for(const r of blockedRanges){
+    const s=new Date(r.start+'T00:00:00'), e=new Date(r.end+'T00:00:00');
+    if(dt>=s && dt<=e) return true;
+  }
+  return false;
+}
+
+function saveBlockedDays(){ localStorage.setItem('chaima_blocked_days',JSON.stringify(blockedDays)); }
+function saveBlockedRanges(){ localStorage.setItem('chaima_blocked_ranges',JSON.stringify(blockedRanges)); }
+
+function addBlockedDay(){
+  const val=document.getElementById('block-day-input').value;
+  if(!val) return alert('Choisissez une date !');
+  if(!blockedDays.includes(val)) blockedDays.push(val);
+  saveBlockedDays();
+  document.getElementById('block-day-input').value='';
+  renderBlockedLists(); buildCalendar();
+}
+
+function removeBlockedDay(d){
+  blockedDays=blockedDays.filter(x=>x!==d);
+  saveBlockedDays(); renderBlockedLists(); buildCalendar();
+}
+
+function addBlockedRange(){
+  const s=document.getElementById('block-range-start').value;
+  const e=document.getElementById('block-range-end').value;
+  const lbl=document.getElementById('block-range-label').value||'Indisponible';
+  if(!s||!e) return alert('Choisissez les deux dates !');
+  if(s>e) return alert('La date de fin doit être après la date de début !');
+  blockedRanges.push({start:s,end:e,label:lbl});
+  saveBlockedRanges();
+  document.getElementById('block-range-start').value='';
+  document.getElementById('block-range-end').value='';
+  document.getElementById('block-range-label').value='';
+  renderBlockedLists(); buildCalendar();
+}
+
+function removeBlockedRange(i){
+  blockedRanges.splice(i,1);
+  saveBlockedRanges(); renderBlockedLists(); buildCalendar();
+}
+
+function renderBlockedLists(){
+  const dl=document.getElementById('blocked-days-list');
+  const rl=document.getElementById('blocked-ranges-list');
+  if(!dl||!rl) return;
+  if(!blockedDays.length) dl.innerHTML='<p style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">Aucun jour bloqué</p>';
+  else dl.innerHTML=blockedDays.sort().map(d=>`
+    <div class="blocked-item">
+      <span>🚫 ${formatDateKey(d)}</span>
+      <button onclick="removeBlockedDay('${d}')">✕</button>
+    </div>`).join('');
+  if(!blockedRanges.length) rl.innerHTML='<p style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">Aucune période bloquée</p>';
+  else rl.innerHTML=blockedRanges.map((r,i)=>`
+    <div class="blocked-item">
+      <span>🗓️ ${formatDateKey(r.start)} → ${formatDateKey(r.end)} · ${r.label}</span>
+      <button onclick="removeBlockedRange(${i})">✕</button>
+    </div>`).join('');
+}
+
+function formatDateKey(key){
+  const [y,m,d]=key.split('-');
+  return `${parseInt(d)} ${MONTHS_SHORT[parseInt(m)-1]} ${y}`;
+}
+
+function switchAdminTab(tab,btn){
+  document.querySelectorAll('.admin-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('admin-resas-panel').style.display=tab==='resas'?'block':'none';
+  document.getElementById('admin-blocks-panel').style.display=tab==='blocks'?'block':'none';
+  if(tab==='blocks') renderBlockedLists();
+}
+
+// ══════════════════════════════════════════════════════════
+// CALENDAR
+// ══════════════════════════════════════════════════════════
+function activatePicker(mode){
+  pickerMode=mode;
+  document.getElementById('dib-start').classList.toggle('active',mode==='start');
+  document.getElementById('dib-end').classList.toggle('active',mode==='end');
+}
+
+function buildCalendar(){
+  const today=nowDate();
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+  DAYS_FR.forEach(d=>{ const el=document.createElement('div'); el.className='cal-label'; el.textContent=d; grid.appendChild(el); });
+  const firstDow=new Date(calYear,calMonth,1).getDay();
+  const offset=firstDow===0?6:firstDow-1;
+  for(let i=0;i<offset;i++){ const el=document.createElement('div'); el.className='cal-day empty'; grid.appendChild(el); }
+  const total=new Date(calYear,calMonth+1,0).getDate();
+  for(let d=1;d<=total;d++){
+    const dt=new Date(calYear,calMonth,d);
+    const past=dt<today;
+    const isToday=dt.getTime()===today.getTime();
+    const blocked=isDateBlocked(dt);
+    const el=document.createElement('div');
+    let cls='cal-day';
+    if(blocked){ cls+=' blocked-admin'; }
+    else if(past){ cls+=' disabled'; }
+    else { cls+=' avail'; }
+    if(isToday) cls+=' today';
+    const dtKey=dtStr(dt);
+    if(startDate&&dtKey===dtStr(startDate)) cls+=' start-day in-range';
+    else if(endDate&&dtKey===dtStr(endDate)) cls+=' end-day in-range';
+    else if(startDate&&endDate&&dt>startDate&&dt<endDate) cls+=' in-range';
+    el.className=cls; el.textContent=d;
+    if(!past&&!blocked) el.onclick=()=>selectCalDay(d);
+    grid.appendChild(el);
+  }
+  document.getElementById('cal-month-label').textContent=`${MONTHS[calMonth]} ${calYear}`;
+}
+
+function dtStr(dt){ return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`; }
+
+function selectCalDay(d){
+  const dt=new Date(calYear,calMonth,d);
+  if(pickerMode==='start'){
+    startDate=dt; endDate=null;
+    updateDateInputs(); activatePicker('end');
+  } else {
+    if(startDate&&dt<startDate){ endDate=startDate; startDate=dt; }
+    else endDate=dt;
+    updateDateInputs();
+    document.getElementById('dib-start').classList.remove('active');
+    document.getElementById('dib-end').classList.remove('active');
+    pickerMode='start';
+  }
+  buildCalendar();
+  if(startDate&&endDate){
+    // Check range for blocked
+    const d2=new Date(startDate);
+    while(d2<=endDate){
+      if(isDateBlocked(d2)){
+        alert('⚠️ Votre sélection contient des jours bloqués (indisponibles). Merci de choisir une autre période.');
+        startDate=null; endDate=null; updateDateInputs(); buildCalendar(); return;
+      }
+      d2.setDate(d2.getDate()+1);
+    }
+    resetVisitState();
+    document.getElementById('visit-options-section').style.display='block';
+    setTimeout(()=>document.getElementById('visit-options-section').scrollIntoView({behavior:'smooth',block:'start'}),100);
+    checkWeekOffer();
+  }
+}
+
+function getDayCount(){ if(!startDate||!endDate)return 0; return Math.round((endDate-startDate)/86400000)+1; }
+function formatDate(dt){ if(!dt)return ''; return `${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; }
+function updateDateInputs(){
+  const sv=document.getElementById('dib-start-val'), ev=document.getElementById('dib-end-val');
+  if(startDate){sv.textContent=formatDate(startDate);sv.classList.remove('placeholder');}else{sv.textContent='Choisir';sv.classList.add('placeholder');}
+  if(endDate){ev.textContent=formatDate(endDate);ev.classList.remove('placeholder');}else{ev.textContent='Choisir';ev.classList.add('placeholder');}
+}
+function prevMonth(){ if(calMonth===0){calMonth=11;calYear--;}else calMonth--; buildCalendar(); }
+function nextMonth(){ if(calMonth===11){calMonth=0;calYear++;}else calMonth++; buildCalendar(); }
+
+// ══════════════════════════════════════════════════════════
+// BLOCKED RANGES (from reservations)
+// ══════════════════════════════════════════════════════════
+function getBlockedRangesForDay(dateStr){
+  const blocked=[];
+  reservations.forEach(r=>{
+    if(!r.visitDetails) return;
+    const resaStart=parseStoredDate(r.startDate), resaEnd=parseStoredDate(r.endDate);
+    if(!resaStart||!resaEnd) return;
+    const target=new Date(dateStr);
+    if(target<resaStart||target>resaEnd) return;
+    r.visitDetails.forEach(v=>{
+      if(!v.time) return;
+      const [h,m]=v.time.split(':').map(Number);
+      const startMin=h*60+m, durMin=durIdToMin(v.durId||v.dur);
+      blocked.push({start:startMin,end:startMin+durMin+15,label:v.time,owner:r.name});
+    });
+  });
+  return blocked;
+}
+
+function durIdToMin(durOrId){
+  if(!durOrId) return 30;
+  if(durOrId==='30min'||durOrId==='30 min') return 30;
+  if(durOrId==='1h'||durOrId==='1 heure') return 60;
+  if(durOrId==='2h'||durOrId==='2 heures') return 120;
+  if(String(durOrId).includes('30')) return 30;
+  if(String(durOrId).includes('1h')||String(durOrId).includes('1 h')) return 60;
+  if(String(durOrId).includes('2h')||String(durOrId).includes('2 h')) return 120;
+  return 30;
+}
+
+function parseStoredDate(str){
+  if(!str) return null;
+  const parts=str.split(' ');
+  if(parts.length<3) return null;
+  const day=parseInt(parts[0]), month=MONTHS.findIndex(m=>m===parts[1]), yr=parseInt(parts[2]);
+  if(month===-1||isNaN(day)||isNaN(yr)) return null;
+  const dt=new Date(yr,month,day); dt.setHours(0,0,0,0); return dt;
+}
+
+function isTimeConflict(timeStr,durMin,excludeIdx){
+  if(!timeStr||!startDate||!endDate) return false;
+  const [h,m]=timeStr.split(':').map(Number);
+  const tStart=h*60+m, tEnd=tStart+durMin;
+  for(let i=0;i<visitFreq;i++){
+    if(i===excludeIdx||!visitTimes[i]||!visitDurations[i]) continue;
+    const [hh,mm2]=visitTimes[i].split(':').map(Number);
+    const otherStart=hh*60+mm2;
+    const otherDurMin=TARIFS.find(t=>t.id===visitDurations[i]).dureeMin;
+    const otherEnd=otherStart+otherDurMin+15;
+    if(tStart<otherEnd&&tEnd>otherStart) return {conflict:true,reason:`conflit visite ${i+1}`};
+  }
+  const d=new Date(startDate);
+  while(d<=endDate){
+    const dateStr=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const blocked=getBlockedRangesForDay(dateStr);
+    for(const b of blocked){ if(tStart<b.end&&tEnd>b.start) return {conflict:true,reason:`déjà réservé (${b.label}+15min tampon)`}; }
+    d.setDate(d.getDate()+1);
+  }
+  return false;
+}
+
+// ══════════════════════════════════════════════════════════
+// VISIT FREQ — max 2 visites
+// ══════════════════════════════════════════════════════════
+function resetVisitState(){
+  visitFreq=0; visitDurations=[null,null]; visitTimes=['','']; weekOfferSelected=false;
+  [1,2].forEach(i=>document.getElementById('vo-'+i).classList.remove('selected'));
+  document.getElementById('visits-detail-section').style.display='none';
+  document.getElementById('week-limit-note').style.display='none';
+}
+
+function selectVisitFreq(n){
+  visitFreq=n; visitDurations=[null,null]; visitTimes=['',''];
+  [1,2].forEach(i=>document.getElementById('vo-'+i).classList.toggle('selected',i===n));
+  document.getElementById('visits-detail-section').style.display='block';
+  buildVisitDetails(); checkWeekOffer(); updatePriceSummary();
+  setTimeout(()=>document.getElementById('visits-detail-section').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function buildVisitDetails(){
+  const wrap=document.getElementById('visits-details-wrap');
+  wrap.innerHTML='';
+  for(let i=0;i<visitFreq;i++){
+    const div=document.createElement('div');
+    div.className='visit-row';
+    div.innerHTML=`
+      <div class="visit-row-title">🐾 Visite ${i+1}</div>
+      <div class="dur-grid" id="dur-grid-${i}"></div>
+      <div class="time-row">
+        <span class="time-label">Créneau :</span>
+        <input type="time" class="time-input" id="time-v${i}" value="${visitTimes[i]}" onchange="onTimeChange(${i},this.value)">
+      </div>
+      <div class="time-warn" id="time-warn-${i}"></div>
+      <div class="blocked-slots-info" id="blocked-info-${i}" style="display:none"></div>
+    `;
+    wrap.appendChild(div);
+    buildDurGrid(i);
+  }
+}
+
+function buildDurGrid(idx){
+  const grid=document.getElementById('dur-grid-'+idx);
+  if(!grid) return;
+  grid.innerHTML='';
+  let weekRemainingMin=120;
+  if(weekOfferSelected){
+    for(let j=0;j<visitFreq;j++){
+      if(j===idx||!visitDurations[j]) continue;
+      const t=TARIFS.find(x=>x.id===visitDurations[j]);
+      if(t) weekRemainingMin-=t.dureeMin;
+    }
+  }
+  TARIFS.forEach(t=>{
+    const price=getPrice(t), promoActive=isUnitPromoActive();
+    const blockedByWeek=weekOfferSelected&&t.dureeMin>weekRemainingMin;
+    const btn=document.createElement('div');
+    btn.className='dur-btn'+(visitDurations[idx]===t.id?' selected':'')+(blockedByWeek?' blocked':'');
+    btn.innerHTML=`
+      <div class="db-label">${t.label}</div>
+      <div class="db-price-new">${price}€</div>
+      ${promoActive&&!blockedByWeek?`<div class="db-price-old">${t.basePrice}€</div><div class="db-promo-badge">−${t.basePrice-price}€</div>`:''}
+      ${blockedByWeek?`<div class="db-blocked-lbl">🚫 max 2h/j</div>`:''}
+    `;
+    if(!blockedByWeek){
+      btn.onclick=()=>{
+        visitDurations[idx]=t.id;
+        buildDurGrid(idx);
+        for(let j=0;j<visitFreq;j++){ if(j!==idx) buildDurGrid(j); }
+        validateTimeInput(idx); updatePriceSummary();
+      };
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function onTimeChange(idx,val){ visitTimes[idx]=val; validateTimeInput(idx); }
+
+function validateTimeInput(idx){
+  if(!visitTimes[idx]||!visitDurations[idx]) return;
+  const t=TARIFS.find(x=>x.id===visitDurations[idx]);
+  if(!t) return;
+  const conflict=isTimeConflict(visitTimes[idx],t.dureeMin,idx);
+  const warn=document.getElementById('time-warn-'+idx);
+  const inp=document.getElementById('time-v'+idx);
+  if(conflict){ warn.textContent='⚠️ Créneau indisponible : '+conflict.reason+'. Choisissez un autre créneau.'; warn.style.display='block'; inp&&inp.classList.add('conflict'); }
+  else { warn.style.display='none'; inp&&inp.classList.remove('conflict'); }
+  showBlockedSlotsInfo(idx);
+}
+
+function showBlockedSlotsInfo(idx){
+  if(!startDate||!endDate) return;
+  const infoEl=document.getElementById('blocked-info-'+idx);
+  if(!infoEl) return;
+  const d=new Date(startDate);
+  const dateStr=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const blocked=getBlockedRangesForDay(dateStr);
+  if(!blocked.length){ infoEl.style.display='none'; return; }
+  const list=blocked.map(b=>`${b.label} (→${minToTime(b.end)})`).join(', ');
+  infoEl.textContent=`🚫 Créneaux pris ce jour : ${list}`;
+  infoEl.style.display='block';
+}
+
+function minToTime(min){ return `${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`; }
+
+// ══════════════════════════════════════════════════════════
+// FORFAIT SEMAINE
+// ══════════════════════════════════════════════════════════
+function checkWeekOffer(){
+  const days=getDayCount();
+  const show=isWeekPromoActive()&&days===7&&visitFreq>0&&visitFreq<=2;
+  document.getElementById('week-offer-wrap').style.display=show?'block':'none';
+  if(weekOfferSelected) document.getElementById('week-limit-note').style.display='block';
+  else document.getElementById('week-limit-note').style.display='none';
+}
+
+function toggleWeekOffer(){
+  weekOfferSelected=!weekOfferSelected;
+  document.getElementById('week-offer-btn').classList.toggle('selected',weekOfferSelected);
+  document.getElementById('week-check').textContent=weekOfferSelected?'★':'☆';
+  for(let i=0;i<visitFreq;i++) buildDurGrid(i);
+  checkWeekOffer(); updatePriceSummary();
+}
+
+// ══════════════════════════════════════════════════════════
+// PRIX
+// ══════════════════════════════════════════════════════════
+function calcPrice(){
+  if(!startDate||!endDate||visitFreq===0) return null;
+  const days=getDayCount();
+  const nbChats=selAnimal==='Chat'?(parseInt(document.getElementById('inp-nb-chats')?.value)||1):1;
+  const catExtra=selAnimal==='Chat'?(nbChats-1)*5:0;
+  if(weekOfferSelected){
+    return {total:70+catExtra,breakdown:[{label:'Forfait semaine (7j)',val:'70€'},catExtra>0?{label:'Supplément chats',val:`+${catExtra}€`}:null].filter(Boolean),saving:null};
+  }
+  const filled=visitDurations.slice(0,visitFreq).every(d=>d!==null);
+  if(!filled) return null;
+  let subtotal=0; const breakdown=[];
+  for(let i=0;i<visitFreq;i++){
+    const t=TARIFS.find(x=>x.id===visitDurations[i]), p=getPrice(t), line=p*days;
+    subtotal+=line; breakdown.push({label:`Visite ${i+1} · ${t.label} × ${days}j`,val:`${line}€`});
+  }
+  if(catExtra>0) breakdown.push({label:'Supplément chats',val:`+${catExtra}€`});
+  const normalTotal=visitDurations.slice(0,visitFreq).reduce((s,id)=>{const t=TARIFS.find(x=>x.id===id);return s+(t.basePrice*days);},0);
+  const saving=isUnitPromoActive()?normalTotal-subtotal:0;
+  return {total:subtotal+catExtra,breakdown,saving:saving>0?saving:null};
+}
+
+function updatePriceSummary(){
+  const details=document.getElementById('price-details');
+  if(!details) return;
+  const result=calcPrice();
+  if(!result){ details.innerHTML='<div class="ps-placeholder">Sélectionnez la durée de chaque visite 👆</div>'; return; }
+  let html=result.breakdown.map(r=>`<div class="ps-row"><span>${r.label}</span><span class="ps-val">${r.val}</span></div>`).join('');
+  html+=`<div class="ps-row total"><span>Total estimé</span><span class="ps-val">${result.total}€</span></div>`;
+  if(result.saving) html+=`<div class="ps-saving">🎉 Économie promo : −${result.saving}€ !</div>`;
+  details.innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════════
+// ANIMAL
+// ══════════════════════════════════════════════════════════
+function pickAnimal(btn,animal){
+  document.querySelectorAll('.animal-chip').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel'); selAnimal=animal;
+  document.getElementById('row-nb-chats').style.display=animal==='Chat'?'block':'none';
+  updateCatSupplement(); updatePriceSummary();
+}
+function updateCatSupplement(){
+  const nb=parseInt(document.getElementById('inp-nb-chats').value)||1;
+  const sup=(nb-1)*5;
+  const noteEl=document.getElementById('cat-supplement-note');
+  if(nb>1){document.getElementById('sup-amount').textContent=sup;noteEl.style.display='block';}else{noteEl.style.display='none';}
+  updatePriceSummary();
+}
+
+// ══════════════════════════════════════════════════════════
+// RÉSERVATION
+// ══════════════════════════════════════════════════════════
+function genCode(){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r='CP-'; for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)]; return r; }
+
+function confirmBooking(){
+  const name=document.getElementById('inp-name').value.trim();
+  const phone=document.getElementById('inp-phone').value.trim();
+  const email=document.getElementById('inp-email').value.trim();
+  const race=document.getElementById('inp-race').value.trim();
+  const pet=document.getElementById('inp-pet').value.trim();
+  const msg=document.getElementById('inp-msg').value.trim();
+  const nbChats=selAnimal==='Chat'?document.getElementById('inp-nb-chats').value:'1';
+
+  if(!name){alert('Merci d\'entrer votre prénom !');return;}
+  if(!phone){alert('Merci d\'entrer votre téléphone !');return;}
+  if(!startDate){alert('Choisissez une date de début !');return;}
+  if(!endDate){alert('Choisissez une date de fin !');return;}
+  if(!visitFreq){alert('Choisissez le nombre de visites par jour !');return;}
+  if(!weekOfferSelected){
+    if(!visitDurations.slice(0,visitFreq).every(d=>d!==null)){alert('Choisissez la durée pour chaque visite !');return;}
+  }
+  for(let i=0;i<visitFreq;i++){
+    if(!visitTimes[i]){alert(`Entrez le créneau horaire de la visite ${i+1} !`);return;}
+  }
+  for(let i=0;i<visitFreq;i++){
+    const t=weekOfferSelected?TARIFS[0]:TARIFS.find(x=>x.id===visitDurations[i]);
+    const conflict=isTimeConflict(visitTimes[i],t.dureeMin,i);
+    if(conflict){alert(`⚠️ Visite ${i+1} : ${conflict.reason}. Modifiez le créneau.`);return;}
+  }
+  const times=visitTimes.slice(0,visitFreq).map(t=>{const[h,m]=t.split(':').map(Number);return h*60+m;});
+  for(let i=0;i<visitFreq;i++) for(let j=i+1;j<visitFreq;j++){
+    const durI=visitDurations[i]?TARIFS.find(x=>x.id===visitDurations[i]).dureeMin:30;
+    if(Math.abs(times[i]-times[j])<durI+15){alert(`⚠️ Moins de 15 min de tampon entre visite ${i+1} et visite ${j+1} !`);return;}
+  }
+  if(!race){alert('Indiquez la race de votre animal !');return;}
+  if(!pet){alert('Indiquez le prénom de votre animal !');return;}
+
+  const priceResult=calcPrice();
+  const totalPrice=priceResult?priceResult.total:70;
+  const code=genCode();
+  const visitDetails=visitDurations.slice(0,visitFreq).map((id,i)=>{
+    const t=weekOfferSelected?TARIFS[0]:TARIFS.find(x=>x.id===id);
+    return {dur:t.label,durId:t.id,time:visitTimes[i]};
+  });
+  const resa={
+    id:Date.now(),code,name,phone,email,pet,race,animal:selAnimal,nbChats,
+    startDate:formatDate(startDate),endDate:formatDate(endDate),
+    days:getDayCount(),visitFreq,weekOffer:weekOfferSelected,
+    visitDetails,totalPrice,msg,status:'pending',
+    createdAt:new Date().toISOString()
+  };
+  reservations.unshift(resa);
+  localStorage.setItem('chaima_resas',JSON.stringify(reservations));
+
+  const visLines=visitDetails.map((v,i)=>`Visite ${i+1} : ${v.dur} à ${v.time||'?'}`).join('\n');
+  const subj=encodeURIComponent(`Demande Pet Sitting – ${name} – ${formatDate(startDate)} au ${formatDate(endDate)}`);
+  const body=encodeURIComponent(
+    `Bonjour Chaïma,\n\nNouvelle demande ! Code : ${code}\n\n`+
+    `Propriétaire : ${name} · ${phone}${email?' · '+email:''}\n`+
+    `Animal : ${selAnimal} · ${race} · ${pet}${selAnimal==='Chat'?' ('+nbChats+' chats)':''}\n\n`+
+    `Période : ${formatDate(startDate)} → ${formatDate(endDate)} (${getDayCount()} j)\n`+
+    `${visLines}\nTotal : ${totalPrice}€\n\n`+
+    `${msg?'Infos : '+msg+'\n\n':''}`+
+    `⚠️ Organiser la rencontre préalable !\n`
+  );
+  window.open(`mailto:chaimaslm27@gmail.com?subject=${subj}&body=${body}`);
+
+  document.getElementById('modal-code').textContent=code;
+  document.getElementById('modal-text').innerHTML=
+    `<strong>${name}</strong>, demande du <strong>${formatDate(startDate)}</strong> au <strong>${formatDate(endDate)}</strong>`+
+    ` pour <strong>${pet}</strong> enregistrée.<br><br>`+
+    `<span style="font-size:16px;color:var(--v800);font-weight:700;">Total estimé : ${totalPrice}€</span><br>`+
+    `<span style="font-size:12px;color:var(--muted);">Chaïma vous contactera pour confirmer 🐾</span>`;
+  document.getElementById('modal').classList.add('show');
+
+  ['inp-name','inp-phone','inp-email','inp-race','inp-pet','inp-msg'].forEach(id=>document.getElementById(id).value='');
+  startDate=null;endDate=null;visitFreq=0;visitDurations=[null,null];visitTimes=['',''];weekOfferSelected=false;
+  updateDateInputs();buildCalendar();
+  document.getElementById('visit-options-section').style.display='none';
+  document.getElementById('visits-detail-section').style.display='none';
+  [1,2].forEach(i=>document.getElementById('vo-'+i).classList.remove('selected'));
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+
+// ══════════════════════════════════════════════════════════
+// DISCUSSION / MESSAGES
+// ══════════════════════════════════════════════════════════
+function saveMessages(){ localStorage.setItem('chaima_messages',JSON.stringify(messages)); }
+
+function renderDiscussionTab(){
+  const mainEl=document.getElementById('discussion-main');
+  const promptEl=document.getElementById('discussion-login-prompt');
+  const adminEl=document.getElementById('discussion-admin');
+  if(isAdminLogged){
+    mainEl.style.display='none'; promptEl.style.display='none'; adminEl.style.display='block';
+    renderAdminChat();
+  } else if(loggedInClient){
+    mainEl.style.display='block'; promptEl.style.display='none'; adminEl.style.display='none';
+    renderClientChat();
+  } else {
+    mainEl.style.display='none'; promptEl.style.display='block'; adminEl.style.display='none';
+  }
+}
+
+function renderClientChat(){
+  const container=document.getElementById('chat-messages');
+  const myMsgs=messages.filter(m=>m.code===loggedInClient.code);
+  if(!myMsgs.length){
+    container.innerHTML='<div class="chat-empty">💬 Commencez la discussion avec Chaïma !</div>';
+    return;
+  }
+  container.innerHTML=myMsgs.map(m=>`
+    <div class="msg from-${m.from==='admin'?'admin':'client'}">
+      <div class="msg-bubble">${escapeHtml(m.text)}</div>
+      <div class="msg-meta">${m.from==='admin'?'Chaïma':'Vous'} · ${formatMsgTime(m.ts)}</div>
+    </div>`).join('');
+  container.scrollTop=container.scrollHeight;
+}
+
+function renderAdminChat(){
+  const list=document.getElementById('admin-chat-list');
+  // Group by code
+  const codes=[...new Set(messages.map(m=>m.code))];
+  if(!codes.length){list.innerHTML='<div class="empty"><div class="big">💬</div><p>Aucun message pour l\'instant.</p></div>';return;}
+  list.innerHTML=codes.map(code=>{
+    const msgs=messages.filter(m=>m.code===code);
+    const last=msgs[msgs.length-1];
+    const clientName=msgs.find(m=>m.from==='client')?.author||code;
+    const unread=msgs.filter(m=>m.from==='client'&&!m.read).length;
+    return `<div class="admin-resa-card" style="cursor:pointer" onclick="toggleAdminThread('${code}')">
+      <div class="admin-resa-header">
+        <div class="admin-resa-name">💬 ${clientName} <span style="font-size:11px;color:var(--muted);">(${code})</span></div>
+        ${unread>0?`<span class="resa-badge badge-pending">${unread} nouveau${unread>1?'x':''}</span>`:''}
+      </div>
+      <div style="font-size:12px;color:var(--muted);">${escapeHtml(last.text.substring(0,60))}${last.text.length>60?'…':''}</div>
+      <div id="thread-${code}" style="display:none;margin-top:12px;">
+        <div style="max-height:220px;overflow-y:auto;background:var(--bg);border-radius:var(--radius-sm);padding:10px;" id="thread-msgs-${code}"></div>
+        <div style="display:flex;gap:7px;margin-top:8px;">
+          <input class="chat-input" id="admin-reply-${code}" placeholder="Répondre…" onkeydown="if(event.key==='Enter')adminReply('${code}')">
+          <button class="chat-send-btn" onclick="adminReply('${code}')">➤</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleAdminThread(code){
+  const el=document.getElementById('thread-'+code);
+  if(!el) return;
+  const open=el.style.display==='none';
+  el.style.display=open?'block':'none';
+  if(open){
+    // Mark as read
+    messages.forEach(m=>{if(m.code===code&&m.from==='client')m.read=true;});
+    saveMessages();
+    const msgs=messages.filter(m=>m.code===code);
+    const c=document.getElementById('thread-msgs-'+code);
+    c.innerHTML=msgs.map(m=>`<div class="msg from-${m.from==='admin'?'admin':'client'}" style="margin-bottom:7px;max-width:80%;${m.from==='client'?'':'align-self:flex-end;margin-left:auto;'}">
+      <div class="msg-bubble">${escapeHtml(m.text)}</div>
+      <div class="msg-meta">${m.from==='admin'?'Chaïma':'Client'} · ${formatMsgTime(m.ts)}</div>
+    </div>`).join('');
+    c.scrollTop=c.scrollHeight;
+  }
+}
+
+function adminReply(code){
+  const inp=document.getElementById('admin-reply-'+code);
+  const text=inp.value.trim();
+  if(!text) return;
+  messages.push({id:Date.now(),code,from:'admin',author:'Chaïma',text,ts:new Date().toISOString(),read:true});
+  saveMessages();
+  inp.value='';
+  toggleAdminThread(code); // close
+  toggleAdminThread(code); // reopen refreshed
+}
+
+function sendMessage(){
+  if(!loggedInClient) return;
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();
+  if(!text) return;
+  messages.push({id:Date.now(),code:loggedInClient.code,from:'client',author:loggedInClient.name,text,ts:new Date().toISOString(),read:false});
+  saveMessages();
+  inp.value='';
+  renderClientChat();
+}
+
+function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatMsgTime(ts){
+  const d=new Date(ts);
+  return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+// ══════════════════════════════════════════════════════════
+// ADMIN LOGIN
+// ══════════════════════════════════════════════════════════
+function openLoginModal(){ document.getElementById('admin-pw-input').value=''; document.getElementById('admin-login-err').style.display='none'; document.getElementById('login-modal').classList.add('show'); setTimeout(()=>document.getElementById('admin-pw-input').focus(),100); }
+function closeLoginModal(){ document.getElementById('login-modal').classList.remove('show'); }
+function tryAdminLogin(){
+  if(document.getElementById('admin-pw-input').value===ADMIN_PASSWORD){
+    isAdminLogged=true; closeLoginModal(); showTab('reservations');
+  } else { document.getElementById('admin-login-err').style.display='block'; }
+}
+function adminLogout(){ isAdminLogged=false; showTab('reservations'); }
+
+// ══════════════════════════════════════════════════════════
+// CLIENT LOGIN
+// ══════════════════════════════════════════════════════════
+function clientLogin(){
+  const name=document.getElementById('client-name-input').value.trim().toLowerCase();
+  const code=document.getElementById('client-code-input').value.trim().toUpperCase();
+  const err=document.getElementById('client-login-err');
+  const found=reservations.find(r=>r.name.toLowerCase()===name&&r.code===code);
+  if(found){
+    loggedInClient={name:found.name,code};
+    err.style.display='none';
+    document.getElementById('resa-login-section').style.display='none';
+    document.getElementById('resa-client-logged').style.display='block';
+    document.getElementById('client-welcome').textContent=`👋 Bonjour ${found.name} !`;
+    renderClientResas();
+  } else { err.textContent='Prénom ou code incorrect.'; err.style.display='block'; }
+}
+function clientLogout(){
+  loggedInClient=null;
+  document.getElementById('resa-login-section').style.display='block';
+  document.getElementById('resa-client-logged').style.display='none';
+  document.getElementById('client-name-input').value='';
+  document.getElementById('client-code-input').value='';
+}
+
+// ══════════════════════════════════════════════════════════
+// CLIENT RESAS
+// ══════════════════════════════════════════════════════════
+function renderClientResas(){
+  const list=document.getElementById('resa-list');
+  if(!loggedInClient){list.innerHTML='';return;}
+  const myResas=reservations.filter(r=>r.code===loggedInClient.code);
+  if(!myResas.length){list.innerHTML=`<div class="empty"><div class="big">🐾</div><p>Aucune réservation.</p></div>`;return;}
+  list.innerHTML=myResas.map(r=>{
+    const si=reservations.indexOf(r);
+    const sLabel=r.status==='accepted'?'✅ Acceptée':r.status==='refused'?'❌ Refusée':'⏳ En attente';
+    const sCls=r.status==='accepted'?'badge-accepted':r.status==='refused'?'badge-refused':'badge-pending';
+    const visHtml=r.visitDetails?r.visitDetails.map((v,i)=>`<div>Visite ${i+1} : ${v.dur}${v.time?' à <strong>'+v.time+'</strong>':''}</div>`).join(''):'';
+    return`<div class="resa-card">
+      <div class="resa-icon">${r.animal==='Chat'?'🐱':'🐕'}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px;">
+          <div class="resa-name">${r.name} — ${r.pet}</div>
+          <span class="resa-badge ${sCls}">${sLabel}</span>
+        </div>
+        <div class="resa-detail">🐾 ${r.race} (${r.animal})</div>
+        <div class="resa-detail">📅 Du ${r.startDate} au ${r.endDate} · ${r.days}j</div>
+        <div class="creno-block"><strong>🕐 Créneaux réservés</strong>${visHtml}</div>
+        <div class="resa-detail" style="font-weight:700;color:var(--v800);margin-top:5px;">💰 Total : ${r.totalPrice}€</div>
+        <div class="resa-detail">🔑 Code : <span class="creno-code">${r.code}</span></div>
+        ${r.status==='pending'?`<button class="cancel-btn" onclick="cancelResa(${si})">Annuler</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function cancelResa(i){
+  if(!confirm('Annuler cette réservation ?'))return;
+  reservations.splice(i,1);
+  localStorage.setItem('chaima_resas',JSON.stringify(reservations));
+  if(loggedInClient) renderClientResas();
+  if(isAdminLogged) renderAdminResas();
+}
+
+// ══════════════════════════════════════════════════════════
+// ADMIN RESAS
+// ══════════════════════════════════════════════════════════
+function setAdminFilter(f,btn){
+  adminFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderAdminResas();
+}
+
+function renderAdminResas(){
+  const list=document.getElementById('admin-resa-list');
+  let filtered=adminFilter==='all'?reservations:reservations.filter(r=>r.status===adminFilter);
+  if(!filtered.length){
+    const labels={all:'',pending:'en attente',accepted:'acceptée',refused:'refusée'};
+    list.innerHTML=`<div class="empty"><div class="big">🐾</div><p>Aucune réservation ${labels[adminFilter]}.</p></div>`;return;
+  }
+  list.innerHTML=filtered.map(r=>{
+    const si=reservations.indexOf(r);
+    const sLabel=r.status==='accepted'?'✅ Acceptée':r.status==='refused'?'❌ Refusée':'⏳ En attente';
+    const sCls=r.status==='accepted'?'badge-accepted':r.status==='refused'?'badge-refused':'badge-pending';
+    const visHtml=r.visitDetails?r.visitDetails.map((v,i)=>`<div>Visite ${i+1} : <strong>${v.dur}</strong>${v.time?' à <strong>'+v.time+'</strong>':''}</div>`).join(''):'';
+    const subjectEnc=encodeURIComponent(`Votre réservation pet sitting – ${r.pet}`);
+    const bodyEnc=encodeURIComponent(`Bonjour ${r.name},\n\nConcernant votre demande de garde pour ${r.pet} du ${r.startDate} au ${r.endDate}.\n\n`);
+    return`<div class="admin-resa-card">
+      <div class="admin-resa-header">
+        <div class="admin-resa-name">${r.animal==='Chat'?'🐱':'🐕'} ${r.name} — ${r.pet}</div>
+        <span class="resa-badge ${sCls}">${sLabel}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+        <div>🐾 ${r.race} · ${r.animal}${r.animal==='Chat'&&parseInt(r.nbChats)>1?' ('+r.nbChats+' chats)':''}</div>
+        <div>📅 Du <strong>${r.startDate}</strong> au <strong>${r.endDate}</strong> · ${r.days}j · ${r.visitFreq} visite(s)/j</div>
+        <div style="background:var(--surface2);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12px;color:var(--v800);border:1.5px solid var(--border);">
+          <strong>🕐 Créneaux demandés</strong>${visHtml}
+        </div>
+        <div>💰 Total : <strong style="color:var(--v800)">${r.totalPrice}€</strong></div>
+        <div>🔑 Code : <span class="creno-code">${r.code}</span></div>
+        ${r.msg?`<div>💬 ${r.msg}</div>`:''}
+      </div>
+      <div class="admin-actions">
+        ${r.status!=='accepted'?`<button class="btn-accept" onclick="adminSetStatus(${si},'accepted')">✅ Accepter</button>`:''}
+        ${r.status!=='refused'?`<button class="btn-refuse" onclick="adminSetStatus(${si},'refused')">❌ Refuser</button>`:''}
+        <a href="tel:${r.phone}" class="btn-call">📞 ${r.phone}</a>
+        ${r.email?`<a href="mailto:${r.email}?subject=${subjectEnc}&body=${bodyEnc}" class="btn-mail">✉️ Email</a>`:''}
+        <button class="cancel-btn" onclick="cancelResa(${si})">Supprimer</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function adminSetStatus(i,status){
+  reservations[i].status=status;
+  localStorage.setItem('chaima_resas',JSON.stringify(reservations));
+  renderAdminResas();
+}
+
+// ══════════════════════════════════════════════════════════
+// TAB SWITCH
+// ══════════════════════════════════════════════════════════
+function showTab(t){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.querySelectorAll('nav button').forEach((b,i)=>{
+    b.classList.toggle('active',['book','tarifs','reservations','discussion','contact'][i]===t);
+  });
+  if(t==='reservations'){
+    if(isAdminLogged){
+      document.getElementById('resa-client-view').style.display='none';
+      document.getElementById('resa-admin-view').style.display='block';
+      renderAdminResas();
+    } else {
+      document.getElementById('resa-client-view').style.display='block';
+      document.getElementById('resa-admin-view').style.display='none';
+      if(loggedInClient) renderClientResas();
+    }
+  }
+  if(t==='discussion') renderDiscussionTab();
+}
+
+// ══════════════════════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════════════════════
+initPromoUI();
+buildCalendar();
+</script>
+</body>
+</html>
